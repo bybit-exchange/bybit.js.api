@@ -1,0 +1,41 @@
+src/rest-api/fiat.ts
+  s_b7bdcb0e777093::t_63b2c1bf652e2b 153
+  s_b7bdcb0e777093::t_e0bf06fa4d7ab7 150-152
+  s_b7bdcb0e777093::t_b070f6838f864f 154-156
+  s_b7bdcb0e777093::t_dc9986f0b6e971 131-149,157-161
+CHANGELOG.md
+  s_b7bdcb0e777093::t_63b2c1bf652e2b 3
+  s_b7bdcb0e777093::t_8f49761ec8fe85 6-8
+package.json
+  s_cc5b19145f2aa0::t_8717217deaf570 3
+src/rest-api/market.ts
+  s_cc5b19145f2aa0::t_d1d7360c49cd77 529-540
+tests/services.smoke.test.ts
+  s_cc5b19145f2aa0::t_17c5376f659cd3 175-176,308-317
+package-lock.json
+  s_b7bdcb0e777093::t_fca8495b30ce63 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "fee13401a927d6cd9906c81d5514de4dab0e2856",
+  "prompts": {},
+  "sessions": {
+    "s_b7bdcb0e777093": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d75-3cef-77e2-bf88-5076c194397d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "doris-xiao-bybit <doris.xiao@bybit.com>"
+    },
+    "s_cc5b19145f2aa0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d5e-54d9-7c40-835e-602f69bb65f3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "doris-xiao-bybit <doris.xiao@bybit.com>"
+    }
+  }
+}
