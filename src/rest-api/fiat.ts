@@ -128,4 +128,35 @@ export class FiatService {
       query: params,
     })
   }
+
+  /**
+   * Query card limits
+   * @see https://bybit-exchange.github.io/docs/v5/bybit-card/card-limit
+   */
+  async getCardLimit(params: {
+    cardId: string
+  }): Promise<ApiResponse<unknown>> {
+    return requestJson(this.http, this.opts, {
+      method: 'POST',
+      path: '/v5/card/limit/get',
+      signed: true,
+      body: params,
+    })
+  }
+
+  /**
+   * Query card list
+   * @see https://bybit-exchange.github.io/docs/v5/bybit-card/card-list
+   */
+  async listCard(params: {
+    includeFinalCards?: boolean
+  } = {}): Promise<ApiResponse<unknown>> {
+    return requestJson(this.http, this.opts, {
+      method: 'POST',
+      path: '/v5/card/list',
+      signed: true,
+      body: params,
+    })
+  }
+
 }

@@ -1,8 +1,11 @@
 # Changelog
 
-## [0.1.4] — 2026-11-26
+## [0.1.4] — 2026-12-16
 
 ### Added
+- `MarketService.getConnectionLimit(...)`
+- `FiatService.getCardLimit(...)`
+- `FiatService.listCard(...)`
 - `SpotMarginService.queryFixedBorrowPenaltyInterest(...)`
 - `SpotMarginService.cancelFixedBorrowOrderPost(...)`
 - `SpotMarginService.getTradeAutoRepay(...)`

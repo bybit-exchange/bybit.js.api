@@ -526,4 +526,16 @@ export class MarketService {
     })
   }
 
+  /**
+   * Query Institutional Connection Limits
+   * @see https://bybit-exchange.github.io/docs/v5/institution/connection-limit
+   */
+  async getConnectionLimit(): Promise<ApiResponse<unknown>> {
+    return requestJson(this.http, this.opts, {
+      method: 'GET',
+      path: '/v5/ins/connection-limit',
+      signed: true,
+    })
+  }
+
 }

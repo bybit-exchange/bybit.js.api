@@ -172,6 +172,8 @@ const NEW_SERVICE_CONTRACTS = {
     queryCoinList: endpoint('GET', '/v5/fiat/query-coin-list'),
     queryTradeHistory: endpoint('GET', '/v5/fiat/query-trade-history'),
     applyQuote: endpoint('POST', '/v5/fiat/quote-apply'),
+    getCardLimit: endpoint('POST', '/v5/card/limit/get'),
+    listCard: endpoint('POST', '/v5/card/list'),
     getReferencePrice: endpoint('GET', '/v5/fiat/reference-price'),
     confirmQuote: endpoint('POST', '/v5/fiat/trade-execute'),
     queryTrade: endpoint('GET', '/v5/fiat/trade-query'),
@@ -301,6 +303,16 @@ describe('every service method → one HTTP request', () => {
     expect(typeof client.preUpgrade.getClosedPnlGet).toBe('function')
     expect(typeof client.preUpgrade.getOrderHistoryGet).toBe('function')
     expect(typeof client.spreadTrade.getHistory).toBe('function')
+  })
+
+  it('queries institutional connection limits with a signed GET', async () => {
+    calls.length = 0
+    await client.market.getConnectionLimit()
+    expect(calls).toHaveLength(1)
+    const call = calls[0]
+    expect(call?.method).toBe('GET')
+    expect(new URL(call?.url ?? '', 'https://example.invalid').pathname).toBe('/v5/ins/connection-limit')
+    expect(call?.hasAuthHeader).toBe(true)
   })
 
   it('matches exact contracts for newly generated services', async () => {
